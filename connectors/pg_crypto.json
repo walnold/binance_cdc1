@@ -1,0 +1,27 @@
+{
+  "name": "pg-crypto",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "debezium",
+    "database.password": "dbz",
+    "database.dbname": "crypto",
+
+    "slot.name": "dbz_crypto",
+    "publication.name": "dbz_crypto_pub",
+
+    "topic.prefix": "crypto",
+    "schema.include.list": "public",
+    "table.include.list": "public.crypto_ticks,public.latest_prices",
+
+    "tombstones.on.delete": "false",
+    "decimal.handling.mode": "string",
+    "heartbeat.interval.ms": "10000",
+
+    "slot.drop.on.stop": "false",
+    "max.batch.size": "2048",
+    "max.queue.size": "8192"
+  }
+}
